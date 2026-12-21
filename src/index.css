@@ -1,0 +1,693 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Tứ Nihongo Master — Oasis Sky / Lavender / Peach Theme
+   Exact Reference Palette:
+     - Sky Periwinkle Blue : #8DB9F0
+     - Lavender Mist White : #E9E8F8
+     - Warm Apricot Peach  : #F5B69E
+     - Dusk Indigo CTA/Ink : #362C68 / #231E46
+   ========================================================================== */
+
+:root {
+  --oasis-sky: #8DB9F0;
+  --oasis-sky-deep: #3D75C4;
+  --oasis-sky-soft: #DCEAFD;
+  --oasis-lavender: #E9E8F8;
+  --oasis-lavender-bright: #F7F7FD;
+  --oasis-lavender-card: rgba(255, 255, 255, 0.86);
+  --oasis-peach: #F5B69E;
+  --oasis-peach-deep: #964123;
+  --oasis-peach-soft: #FDECE4;
+  --oasis-indigo: #362C68;
+  --oasis-indigo-hover: #282052;
+  --oasis-ink: #231E46;
+  --oasis-ink-secondary: #4E4978;
+  --oasis-ink-muted: #57527E;
+  --oasis-border: rgba(141, 185, 240, 0.45);
+  --oasis-shadow: 0 10px 30px -10px rgba(54, 44, 104, 0.12);
+}
+
+html,
+body {
+  background-color: var(--oasis-lavender);
+  color: var(--oasis-ink);
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+/* Custom subtle scrollbars matching the palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(233, 232, 248, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(141, 185, 240, 0.65);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(54, 44, 104, 0.45);
+}
+
+/* ==========================================================================
+   Scoped Global Theme Harmonization (.theme-oasis)
+   Eliminates all dark-slate / black-alpha color bleed across all 13 tabs,
+   inputs, pills, banners, modals, and subcomponents.
+   ========================================================================== */
+
+.theme-oasis {
+  background:
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.06) 24%,
+      rgba(255, 255, 255, 0.54) 47%,
+      rgba(255, 255, 255, 0.04) 68%,
+      rgba(255, 255, 255, 0.48) 100%
+    ),
+    radial-gradient(ellipse 68% 52% at 10% 4%, rgba(114, 174, 255, 0.68) 0%, rgba(141, 185, 240, 0) 68%),
+    radial-gradient(ellipse 58% 48% at 92% 8%, rgba(255, 184, 162, 0.56) 0%, rgba(245, 182, 158, 0) 64%),
+    radial-gradient(ellipse 64% 56% at 86% 94%, rgba(250, 178, 198, 0.44) 0%, rgba(245, 182, 158, 0) 68%),
+    radial-gradient(ellipse 60% 54% at 16% 88%, rgba(132, 192, 255, 0.52) 0%, rgba(141, 185, 240, 0) 68%),
+    linear-gradient(148deg, #CFE4FF 0%, #E7E9FE 44%, #F4EAF9 74%, #FCE2DB 100%);
+  color: var(--oasis-ink);
+}
+
+/* 1. Catch-all Dark Surface Conversion (NO muddy grey / dark slate bleed) */
+.theme-oasis [class*="bg-slate-9"]:not(.fixed),
+.theme-oasis [class*="bg-slate-8"]:not(.fixed),
+.theme-oasis [class*="bg-slate-7"]:not(.fixed),
+.theme-oasis [class*="bg-slate-6"]:not(.fixed),
+.theme-oasis [class*="bg-black/"]:not(.fixed),
+.theme-oasis [class*="bg-indigo-9"]:not(.fixed),
+.theme-oasis [class*="bg-purple-9"]:not(.fixed),
+.theme-oasis [class*="bg-emerald-9"]:not(.fixed),
+.theme-oasis [class*="bg-rose-9"]:not(.fixed),
+.theme-oasis [class*="bg-amber-9"]:not(.fixed),
+.theme-oasis [class*="bg-[#0"]:not(.fixed),
+.theme-oasis [class*="bg-[#11"]:not(.fixed),
+.theme-oasis [class*="bg-[#12"]:not(.fixed),
+.theme-oasis [class*="bg-[#16"]:not(.fixed),
+.theme-oasis [class*="bg-[#1e29"]:not(.fixed) {
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 16px -8px rgba(54, 44, 104, 0.12);
+}
+
+/* Soft tinted pill containers for badges/inner wells that used bg-slate-800/bg-black */
+.theme-oasis span[class*="bg-slate-8"],
+.theme-oasis span[class*="bg-slate-7"],
+.theme-oasis kbd[class*="bg-slate-"],
+.theme-oasis kbd[class*="bg-black/"],
+.theme-oasis code[class*="bg-slate-"] {
+  background-color: #E9E8F8;
+  color: var(--oasis-indigo);
+  box-shadow: none;
+}
+
+/* Modal Backdrops ONLY stay translucent dusk overlay */
+.theme-oasis .fixed.inset-0[class*="bg-black/"],
+.theme-oasis .fixed.inset-0[class*="bg-slate-9"] {
+  background-color: rgba(35, 30, 70, 0.44);
+  backdrop-filter: blur(8px);
+}
+
+/* Frosted glass translucent cards (`bg-white/2..10`) */
+.theme-oasis .bg-white\/2,
+.theme-oasis .bg-white\/3,
+.theme-oasis .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 24px -12px rgba(54, 44, 104, 0.14);
+}
+
+.theme-oasis .bg-white\/8,
+.theme-oasis .bg-white\/10 {
+  background-color: rgba(233, 232, 248, 0.90);
+}
+
+.theme-oasis .hover\:bg-white\/5:hover,
+.theme-oasis .hover\:bg-white\/8:hover,
+.theme-oasis .hover\:bg-white\/10:hover,
+.theme-oasis .hover\:bg-white\/15:hover,
+.theme-oasis .hover\:bg-slate-700:hover,
+.theme-oasis .hover\:bg-slate-800:hover,
+.theme-oasis .hover\:bg-slate-850:hover {
+  background-color: rgba(141, 185, 240, 0.26);
+}
+
+/* Dark card gradients -> Frosted Lavender-White glass */
+.theme-oasis [class*="from-slate-9"],
+.theme-oasis [class*="from-slate-8"],
+.theme-oasis [class*="from-indigo-9"],
+.theme-oasis [class*="from-purple-9"],
+.theme-oasis [class*="from-emerald-9"],
+.theme-oasis [class*="from-white/"],
+.theme-oasis [class*="from-[#0"],
+.theme-oasis [class*="from-[#11"],
+.theme-oasis [class*="from-[#12"],
+.theme-oasis [class*="from-[#16"],
+.theme-oasis [class*="from-[#18"],
+.theme-oasis [class*="from-[#1b"] {
+  --tw-gradient-from: rgba(255, 255, 255, 0.92);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.theme-oasis [class*="to-slate-9"],
+.theme-oasis [class*="to-slate-8"],
+.theme-oasis [class*="to-indigo-9"],
+.theme-oasis [class*="to-purple-9"],
+.theme-oasis [class*="to-emerald-9"],
+.theme-oasis [class*="to-white/"],
+.theme-oasis [class*="to-[#0"],
+.theme-oasis [class*="to-[#12"],
+.theme-oasis [class*="to-[#16"],
+.theme-oasis [class*="to-[#2a04"] {
+  --tw-gradient-to: rgba(233, 232, 248, 0.92);
+}
+
+/* 2. Borders -> Clean Sky-Blue & Soft Lavender Framing */
+.theme-oasis .border-white\/5,
+.theme-oasis .border-white\/10,
+.theme-oasis .border-white\/15,
+.theme-oasis .border-white\/20,
+.theme-oasis [class*="border-slate-8"],
+.theme-oasis [class*="border-slate-7"],
+.theme-oasis [class*="border-slate-6"] {
+  border-color: rgba(141, 185, 240, 0.45);
+}
+
+.theme-oasis .hover\:border-white\/20:hover,
+.theme-oasis .hover\:border-indigo-500\/40:hover,
+.theme-oasis .hover\:border-indigo-500\/30:hover {
+  border-color: rgba(54, 44, 104, 0.35);
+}
+
+.theme-oasis [class*="border-indigo-500/"] {
+  border-color: rgba(141, 185, 240, 0.65);
+}
+
+.theme-oasis .border-indigo-500,
+.theme-oasis .focus\:border-indigo-500:focus {
+  border-color: var(--oasis-indigo);
+}
+
+.theme-oasis [class*="border-amber-500/"],
+.theme-oasis [class*="border-rose-500/"] {
+  border-color: rgba(245, 182, 158, 0.85);
+}
+
+.theme-oasis [class*="border-emerald-500/"] {
+  border-color: rgba(141, 185, 240, 0.72);
+}
+
+/* 3. Brand Accent Remapping (#8DB9F0 Sky, #F5B69E Peach, #362C68 Dusk Indigo) */
+.theme-oasis .bg-indigo-600,
+.theme-oasis .bg-indigo-500,
+.theme-oasis .bg-purple-600 {
+  background-color: var(--oasis-indigo);
+}
+
+.theme-oasis .hover\:bg-indigo-500:hover,
+.theme-oasis .hover\:bg-indigo-600:hover,
+.theme-oasis .hover\:bg-indigo-700:hover,
+.theme-oasis .hover\:bg-purple-600:hover {
+  background-color: var(--oasis-indigo-hover);
+}
+
+.theme-oasis [class*="bg-indigo-500/"],
+.theme-oasis [class*="bg-indigo-600/"],
+.theme-oasis [class*="bg-purple-600/"],
+.theme-oasis [class*="bg-[#818cf8]/"] {
+  background-color: rgba(141, 185, 240, 0.24);
+}
+
+.theme-oasis .bg-amber-500,
+.theme-oasis .bg-amber-600,
+.theme-oasis .bg-rose-500 {
+  background-color: var(--oasis-peach);
+  color: var(--oasis-ink);
+}
+
+.theme-oasis [class*="bg-amber-500/"],
+.theme-oasis [class*="bg-amber-600/"],
+.theme-oasis [class*="bg-rose-500/"],
+.theme-oasis [class*="bg-rose-600/"] {
+  background-color: rgba(245, 182, 158, 0.30);
+}
+
+.theme-oasis .bg-emerald-500,
+.theme-oasis .bg-emerald-600 {
+  background-color: #3D75C4;
+}
+
+.theme-oasis .hover\:bg-emerald-500:hover,
+.theme-oasis .hover\:bg-emerald-600:hover {
+  background-color: #2D5FA8;
+}
+
+.theme-oasis [class*="bg-emerald-500/"],
+.theme-oasis [class*="bg-emerald-600/"] {
+  background-color: rgba(141, 185, 240, 0.24);
+}
+
+/* Primary gradient buttons harmonized to #362C68 / #8DB9F0 / #F5B69E */
+.theme-oasis .from-indigo-600 {
+  --tw-gradient-from: #362C68;
+}
+.theme-oasis .from-indigo-500 {
+  --tw-gradient-from: #5E8FE0;
+}
+.theme-oasis .to-purple-600,
+.theme-oasis .to-purple-500 {
+  --tw-gradient-to: #6D8FE0;
+}
+.theme-oasis .from-emerald-600,
+.theme-oasis .from-emerald-500 {
+  --tw-gradient-from: #356CBE;
+}
+.theme-oasis .to-teal-600,
+.theme-oasis .to-teal-400,
+.theme-oasis .to-indigo-500,
+.theme-oasis .to-indigo-600 {
+  --tw-gradient-to: #659BE6;
+}
+.theme-oasis .from-amber-500,
+.theme-oasis .from-amber-600 {
+  --tw-gradient-from: #F5B69E;
+}
+.theme-oasis .to-orange-600,
+.theme-oasis .to-rose-400 {
+  --tw-gradient-to: #E6947A;
+}
+.theme-oasis .from-rose-500 {
+  --tw-gradient-from: #362C68;
+}
+.theme-oasis .to-red-600 {
+  --tw-gradient-to: #5B6BC4;
+}
+
+/* 4. Typography & Ink Contrast on Light Lavender-White Surfaces */
+.theme-oasis .text-white,
+.theme-oasis .text-slate-100,
+.theme-oasis .text-slate-200 {
+  color: var(--oasis-ink);
+}
+
+.theme-oasis .text-slate-300,
+.theme-oasis .text-slate-350 {
+  color: var(--oasis-ink-secondary);
+}
+
+.theme-oasis .text-slate-400 {
+  color: var(--oasis-ink-muted);
+}
+
+.theme-oasis .text-slate-500,
+.theme-oasis .text-slate-600 {
+  color: #55507A;
+}
+
+.theme-oasis .hover\:text-white:hover,
+.theme-oasis .hover\:text-slate-200:hover {
+  color: var(--oasis-ink);
+}
+
+.theme-oasis .text-indigo-100,
+.theme-oasis .text-indigo-100\/90,
+.theme-oasis .text-indigo-200,
+.theme-oasis .text-indigo-300,
+.theme-oasis .text-indigo-400,
+.theme-oasis .text-indigo-400\/80,
+.theme-oasis .text-indigo-300\/80,
+.theme-oasis .text-indigo-400\/90,
+.theme-oasis .text-purple-100,
+.theme-oasis .text-purple-200,
+.theme-oasis .text-purple-300,
+.theme-oasis .text-blue-100,
+.theme-oasis .text-blue-200,
+.theme-oasis .text-blue-300,
+.theme-oasis .text-sky-100,
+.theme-oasis .text-sky-200,
+.theme-oasis .text-sky-300,
+.theme-oasis .text-\[\#818cf8\],
+.theme-oasis .text-\[\#c7d2fe\] {
+  color: var(--oasis-indigo);
+}
+
+.theme-oasis .text-emerald-100,
+.theme-oasis .text-emerald-200,
+.theme-oasis .text-emerald-300,
+.theme-oasis .text-emerald-400,
+.theme-oasis .text-emerald-400\/80,
+.theme-oasis .text-emerald-300\/80,
+.theme-oasis .text-teal-100,
+.theme-oasis .text-teal-200,
+.theme-oasis .text-teal-300 {
+  color: var(--oasis-sky-deep);
+}
+
+.theme-oasis .text-amber-100,
+.theme-oasis .text-amber-200,
+.theme-oasis .text-amber-300,
+.theme-oasis .text-amber-400,
+.theme-oasis .text-amber-400\/80,
+.theme-oasis .text-amber-500,
+.theme-oasis .text-yellow-200,
+.theme-oasis .text-yellow-300 {
+  color: var(--oasis-peach-deep);
+}
+
+.theme-oasis .text-rose-100,
+.theme-oasis .text-rose-200,
+.theme-oasis .text-rose-300,
+.theme-oasis .text-rose-400,
+.theme-oasis .text-rose-400\/80,
+.theme-oasis .text-red-200,
+.theme-oasis .text-red-300,
+.theme-oasis .text-red-400,
+.theme-oasis .text-\[\#fca5a5\] {
+  color: #B44352;
+}
+
+/* SVG chart stroke tracks harmonized */
+.theme-oasis .stroke-slate-850 {
+  stroke: rgba(141, 185, 240, 0.28);
+}
+.theme-oasis .stroke-indigo-500 {
+  stroke: var(--oasis-indigo);
+}
+.theme-oasis .stroke-indigo-400 {
+  stroke: var(--oasis-sky-deep);
+}
+.theme-oasis .stroke-purple-400 {
+  stroke: #7B8CE6;
+}
+.theme-oasis .stroke-emerald-400 {
+  stroke: #E49478;
+}
+
+/* 5. Form Inputs, Textareas & Selects on Light Glass — ALWAYS Crisp White */
+.theme-oasis input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.auth-glass-input),
+.theme-oasis textarea:not(.auth-glass-input),
+.theme-oasis select:not(.auth-glass-input) {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--oasis-ink);
+  border-color: rgba(141, 185, 240, 0.58);
+}
+
+.theme-oasis input:not(.auth-glass-input)::placeholder,
+.theme-oasis textarea:not(.auth-glass-input)::placeholder {
+  color: #6A6590;
+}
+
+/* Frosted Glass Auth Modal Underline Inputs (Adapts seamlessly to Dark Guest & Light Oasis backgrounds) */
+.auth-glass-input,
+.theme-oasis .auth-glass-input {
+  background-color: transparent !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1.5px solid rgba(35, 30, 70, 0.55) !important;
+  border-radius: 0 !important;
+  color: #231E46 !important;
+}
+
+.auth-glass-input:focus,
+.theme-oasis .auth-glass-input:focus {
+  border-bottom-color: #231E46 !important;
+}
+
+.auth-glass-input::placeholder,
+.theme-oasis .auth-glass-input::placeholder {
+  color: rgba(35, 30, 70, 0.72) !important;
+  opacity: 1 !important;
+}
+
+.auth-glass-dark .auth-glass-input,
+.theme-oasis .auth-glass-dark .auth-glass-input {
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.58) !important;
+  color: #FFFFFF !important;
+}
+
+.auth-glass-dark .auth-glass-input:focus,
+.theme-oasis .auth-glass-dark .auth-glass-input:focus {
+  border-bottom-color: #FFFFFF !important;
+}
+
+.auth-glass-dark .auth-glass-input::placeholder,
+.theme-oasis .auth-glass-dark .auth-glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.80) !important;
+  opacity: 1 !important;
+}
+
+.auth-glass-dark,
+.auth-glass-dark h4,
+.auth-glass-dark label,
+.auth-glass-dark p,
+.auth-glass-dark span,
+.auth-glass-dark button,
+.theme-oasis .auth-glass-dark h4,
+.theme-oasis .auth-glass-dark label,
+.theme-oasis .auth-glass-dark p,
+.theme-oasis .auth-glass-dark span {
+  color: #FFFFFF;
+}
+
+.auth-glass-white,
+.auth-glass-white *,
+.theme-oasis .auth-glass-white,
+.theme-oasis .auth-glass-white * {
+  color: #FFFFFF !important;
+}
+
+.theme-oasis select option {
+  background-color: #FFFFFF;
+  color: var(--oasis-ink);
+}
+
+/* 6. Contrast Protection: Keep Text Crisp WHITE on Solid Dark/Colored Surfaces */
+.theme-oasis .oasis-on-dark,
+.theme-oasis .oasis-on-dark .text-white,
+.theme-oasis .oasis-on-dark .text-slate-100,
+.theme-oasis .oasis-on-dark .text-slate-200,
+.theme-oasis .bg-indigo-600,
+.theme-oasis .bg-indigo-500,
+.theme-oasis .bg-purple-600,
+.theme-oasis .bg-emerald-600,
+.theme-oasis .bg-emerald-500,
+.theme-oasis .bg-rose-600,
+.theme-oasis .bg-red-600,
+.theme-oasis .bg-blue-600,
+.theme-oasis .bg-sky-600,
+.theme-oasis .bg-\[\#362C68\],
+.theme-oasis .bg-\[\#2B225C\],
+.theme-oasis .bg-\[\#282052\],
+.theme-oasis .bg-\[\#231E46\],
+.theme-oasis .bg-\[\#4D88D6\],
+.theme-oasis .bg-\[\#3D75C4\],
+.theme-oasis .bg-\[\#1e3a8a\],
+.theme-oasis .from-indigo-600.text-white,
+.theme-oasis .from-indigo-500.text-white,
+.theme-oasis .from-emerald-600.text-white,
+.theme-oasis .from-rose-500.text-white,
+.theme-oasis .from-purple-600.text-white,
+.theme-oasis .hover\:bg-indigo-600:hover,
+.theme-oasis .hover\:bg-indigo-500:hover,
+.theme-oasis .hover\:bg-indigo-700:hover,
+.theme-oasis .hover\:bg-purple-600:hover,
+.theme-oasis .hover\:bg-emerald-600:hover,
+.theme-oasis .hover\:bg-emerald-500:hover,
+.theme-oasis .hover\:bg-rose-600:hover,
+.theme-oasis .hover\:bg-red-600:hover,
+.theme-oasis .hover\:bg-\[\#B44352\]:hover,
+.theme-oasis .hover\:bg-\[\#362C68\]:hover,
+.theme-oasis .hover\:bg-\[\#282052\]:hover,
+.theme-oasis .hover\:bg-\[\#231E46\]:hover,
+.theme-oasis .hover\:bg-\[\#3D75C4\]:hover,
+.theme-oasis .hover\:bg-\[\#4D88D6\]:hover {
+  color: #ffffff;
+}
+
+.theme-oasis .bg-indigo-600 .text-white,
+.theme-oasis .bg-indigo-500 .text-white,
+.theme-oasis .bg-emerald-600 .text-white,
+.theme-oasis .bg-emerald-500 .text-white,
+.theme-oasis .bg-\[\#362C68\] .text-white,
+.theme-oasis .bg-\[\#2B225C\] .text-white,
+.theme-oasis .bg-\[\#4D88D6\] .text-white,
+.theme-oasis .bg-\[\#3D75C4\] .text-white,
+.theme-oasis .bg-\[\#362C68\] svg,
+.theme-oasis .from-indigo-600.text-white svg,
+.theme-oasis .from-emerald-600.text-white svg,
+.theme-oasis .from-rose-500.text-white svg,
+.theme-oasis .oasis-on-dark svg:not([class*="text-[#F5B69E]"]) {
+  color: #ffffff;
+}
+
+/* Warm Peach badges & buttons use deep ink for crisp legibility */
+.theme-oasis .bg-rose-500.text-white,
+.theme-oasis .bg-amber-500.text-white,
+.theme-oasis .from-amber-600.text-white,
+.theme-oasis .from-amber-500.text-white,
+.theme-oasis .bg-\[\#F5B69E\] {
+  color: var(--oasis-ink);
+}
+
+/* Keyboard Focus Accessibility (visible focus rings without noisy mouse outlines) */
+.theme-oasis :is(button, a, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--oasis-indigo);
+  outline-offset: 2px;
+}
+
+.theme-oasis .oasis-on-dark:focus-visible,
+.theme-oasis .bg-\[\#362C68\]:focus-visible {
+  outline: 2px solid #8DB9F0;
+  outline-offset: 2px;
+}
+
+@keyframes oasis-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: oasis-fade-in 0.18s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-ping,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Signature Hero Banner matching the Lunar Oasis glossy crystal aesthetic */
+.oasis-hero-banner {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.28) 72%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(128deg, #639FF0 0%, #8BB8F5 46%, #C8C9F4 74%, #F7B59B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 14px 34px -14px rgba(54, 44, 104, 0.26);
+}
+
+.oasis-glass-card {
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 249, 255, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 10px 26px -12px rgba(54, 44, 104, 0.16),
+    0 2px 6px rgba(141, 185, 240, 0.16);
+}
+
+.oasis-sidebar {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 244, 255, 0.82) 55%, rgba(235, 237, 252, 0.90) 100%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.92),
+    6px 0 26px -14px rgba(54, 44, 104, 0.16);
+}
+
+.oasis-header {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FF 100%);
+  border-color: rgba(141, 185, 240, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 6px 20px -12px rgba(54, 44, 104, 0.14);
+}
+
+/* Glossy porcelain-sheen polish for main content cards & primary buttons (pure CSS, 60 FPS) */
+.theme-oasis main .rounded-3xl[class*="bg-white"],
+.theme-oasis main .rounded-\[2rem\][class*="bg-white"],
+.theme-oasis main .rounded-2xl[class*="bg-white/9"] {
+  background-image: linear-gradient(168deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 255, 0.90) 58%, rgba(242, 245, 255, 0.94) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(141, 185, 240, 0.18),
+    0 12px 30px -14px rgba(54, 44, 104, 0.18),
+    0 2px 8px -2px rgba(141, 185, 240, 0.18);
+}
+
+.theme-oasis button.bg-\[\#362C68\],
+.theme-oasis button.bg-\[\#2B225C\] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.08) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 8px 20px -8px rgba(54, 44, 104, 0.48);
+}
+
+/* Performance: Isolate layout & style per list card without blank-frame flash on fast scroll */
+.perf-list-item {
+  contain: layout style;
+}
+
+/* Performance: Disable expensive backdrop-filter & idle pulse loops inside scrolling containers */
+.theme-oasis main .backdrop-blur-xl,
+.theme-oasis main .backdrop-blur-md,
+.theme-oasis main .backdrop-blur-sm {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.theme-oasis .animate-pulse {
+  animation: none !important;
+}
+
+.theme-oasis [class*="blur-[80px]"],
+.theme-oasis [class*="blur-[100px]"],
+.theme-oasis [class*="blur-[120px]"],
+.theme-oasis [class*="blur-[130px]"],
+.theme-oasis [class*="blur-[150px]"] {
+  display: none !important;
+}
+
+/* Tactile 3D Beveled Iridescent Flashcard (Lightweight single-blur GPU-cached rim for 120 FPS drag) */
+.flashcard-3d-shell {
+  padding: 2.5px;
+  border-radius: 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(130, 180, 245, 0.85) 26%,
+    rgba(166, 150, 242, 0.78) 52%,
+    rgba(245, 178, 152, 0.88) 80%,
+    rgba(255, 255, 255, 0.98) 100%
+  );
+  box-shadow:
+    0 5px 0 0 #d5d7f2,
+    0 12px 20px -8px rgba(54, 44, 104, 0.20);
+}
+
+.flashcard-3d-face {
+  border-radius: calc(2rem - 2.5px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(130, 175, 238, 0.14);
+}
+
+.flashcard-3d-next {
+  border-radius: 2rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(238, 240, 253, 0.84) 100%);
+  box-shadow:
+    0 4px 0 0 rgba(206, 209, 238, 0.75),
+    0 10px 18px -10px rgba(54, 44, 104, 0.14);
+}
