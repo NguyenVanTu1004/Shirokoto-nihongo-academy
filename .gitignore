@@ -24,8 +24,9 @@ database-mysql/local_database.json
 *.sqlite
 *.sqlite3
 
-# Large unpacked local PDFs (>30 MB kept locally; app falls back to externalUrl on fresh clones)
+# Large unpacked/pulled local PDFs & books (kept locally on disk; app falls back to externalUrl on fresh clones)
 uploads/materials/unpacked_large_*.pdf
+uploads/materials/local_mat_*
 
 # Editor & temp files
 .vscode/
