@@ -1,0 +1,6 @@
+{
+  "name": "Tứ Nihongo Master",
+  "description": "Nền tảng học tiếng Nhật toàn diện từ N5 đến N1 tích hợp Spaced Repetition (SRS) và Trợ lý ảo AI Sensei.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

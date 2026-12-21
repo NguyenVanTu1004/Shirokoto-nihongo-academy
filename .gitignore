@@ -1,0 +1,31 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Environment variables & secrets (NEVER commit real tokens/keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local runtime/fallback DB & dumps
+database-mysql/local_database.json
+*.bak
+*backup*.sql
+*dump*.sql
+*.sqlite
+*.sqlite3
+
+# Editor & temp files
+.vscode/
+.idea/
+*.swp
+*.tmp
