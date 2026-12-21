@@ -452,12 +452,18 @@ export class MaterialController {
         list = list.filter((m) => m.type === tp);
       }
 
-      const enriched = list.map((m) => ({
-        ...m,
-        inlineUrl: m.storedFileName ? `/api/materials/${m.id}/access?mode=inline` : m.externalUrl || null,
-        downloadUrl: m.storedFileName ? `/api/materials/${m.id}/access?mode=download` : m.externalUrl || null,
-        previewUrl: m.storedFileName ? `/api/materials/${m.id}/preview` : null,
-      }));
+      const enriched = list.map((m) => {
+        const hasLocalFile = Boolean(
+          m.storedFileName && fs.existsSync(path.join(UPLOAD_DIR, path.basename(m.storedFileName)))
+        );
+        return {
+          ...m,
+          source: hasLocalFile ? "local" : (m.source || (m.externalUrl ? "external" : "local")),
+          inlineUrl: hasLocalFile ? `/api/materials/${m.id}/access?mode=inline` : m.externalUrl || null,
+          downloadUrl: hasLocalFile ? `/api/materials/${m.id}/access?mode=download` : m.externalUrl || null,
+          previewUrl: hasLocalFile ? `/api/materials/${m.id}/preview` : null,
+        };
+      });
 
       res.json({ success: true, count: enriched.length, materials: enriched });
     } catch (err: any) {
