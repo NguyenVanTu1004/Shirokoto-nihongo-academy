@@ -22,6 +22,7 @@ import {
   ArrowRight,
   Trophy,
   Target,
+  Flag,
 } from "lucide-react";
 import { Vocabulary, Kanji, ExamAttempt } from "../types";
 import { jlptQuestionBank, JlptQuestion, JlptLevel, JlptSectionType } from "../data/jlptExamData";
@@ -109,6 +110,8 @@ export const JlptPracticeView: React.FC<JlptPracticeViewProps> = ({
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [showTranslations, setShowTranslations] = useState<Record<string, boolean>>({});
   const [showScripts, setShowScripts] = useState<Record<string, boolean>>({});
+  const [flaggedQuestions, setFlaggedQuestions] = useState<Record<string, boolean>>({});
+  const [highlightedQId, setHighlightedQId] = useState<string | null>(null);
   const [speechRate, setSpeechRate] = useState<number>(1.0);
 
   // MySQL-backed 229 JLPT Kanji Quizzes (JTest + Kanji123, deduplicated & audited)
@@ -292,6 +295,19 @@ export const JlptPracticeView: React.FC<JlptPracticeViewProps> = ({
     setElapsedSeconds(0);
     setShowTranslations({});
     setShowScripts({});
+    setFlaggedQuestions({});
+    setHighlightedQId(null);
+  };
+
+  const scrollToQuestion = (qId: string) => {
+    const el = document.getElementById(`jlpt-q-${qId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      setHighlightedQId(qId);
+      window.setTimeout(() => {
+        setHighlightedQId((curr) => (curr === qId ? null : curr));
+      }, 1400);
+    }
   };
 
   const mapDbKanjiQuestion = (q: any, level: JlptLevel): JlptQuestion => {
@@ -856,44 +872,81 @@ export const JlptPracticeView: React.FC<JlptPracticeViewProps> = ({
             </div>
           )}
 
-          {/* Question Cards */}
-          <div className="space-y-4">
-            {activeQuestions.map((q, qIdx) => {
-              const userChoice = answers[q.id];
-              const isCorrect = submitted && userChoice === q.correctIndex;
-              const isWrong = submitted && userChoice !== q.correctIndex;
+          {/* Main Runner Grid: Question Cards (Left) + Compact Question Navigator (Right Sticky / Top Mobile) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_256px] gap-5 items-start">
+            {/* LEFT: Question Cards + Bottom Submit Bar */}
+            <div className="space-y-4 min-w-0">
+              {activeQuestions.map((q, qIdx) => {
+                const userChoice = answers[q.id];
+                const isAnswered = userChoice !== undefined;
+                const isFlagged = !!flaggedQuestions[q.id];
+                const isHighlighted = highlightedQId === q.id;
+                const isCorrect = submitted && userChoice === q.correctIndex;
+                const isWrong = submitted && userChoice !== q.correctIndex;
 
-              return (
-                <div
-                  key={q.id}
-                  className={`bg-white/95 backdrop-blur-md rounded-3xl p-6 border shadow-sm space-y-4 ${
-                    isCorrect
-                      ? "border-emerald-300"
-                      : isWrong
-                      ? "border-rose-300"
-                      : "border-[#362C68]/12"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#E9E8F8] text-[#362C68] text-xs font-black">
-                        Câu {qIdx + 1}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F5B69E]/30 text-[#6B2B17] text-[11px] font-extrabold uppercase">
-                        {q.subFormat === "star_order" ? "Sắp xếp ★" : q.type}
-                      </span>
+                return (
+                  <div
+                    key={q.id}
+                    id={`jlpt-q-${q.id}`}
+                    className={`scroll-mt-44 bg-white/95 backdrop-blur-md rounded-3xl p-6 border shadow-sm space-y-4 transition-all ${
+                      isHighlighted
+                        ? "border-[#362C68] ring-4 ring-[#8DB9F0]/45"
+                        : isCorrect
+                        ? "border-emerald-300"
+                        : isWrong
+                        ? "border-rose-300"
+                        : isAnswered
+                        ? "border-[#362C68]/25"
+                        : "border-[#362C68]/12"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`px-2.5 py-1 rounded-lg text-xs font-black ${
+                            isAnswered && !submitted
+                              ? "oasis-on-dark bg-[#362C68] text-white"
+                              : "bg-[#E9E8F8] text-[#362C68]"
+                          }`}
+                        >
+                          Câu {qIdx + 1}
+                        </span>
+                        <span className="px-2.5 py-1 rounded-lg bg-[#F5B69E]/30 text-[#6B2B17] text-[11px] font-extrabold uppercase">
+                          {q.subFormat === "star_order" ? "Sắp xếp ★" : q.type}
+                        </span>
+                        {!submitted && isAnswered && (
+                          <span className="text-[11px] font-bold text-[#059669]">✓ Đã chọn</span>
+                        )}
+                      </div>
+
+                      {submitted ? (
+                        <span
+                          className={`inline-flex items-center gap-1 text-xs font-extrabold ${
+                            isCorrect ? "text-emerald-700" : "text-rose-600"
+                          }`}
+                        >
+                          {isCorrect ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+                          {isCorrect ? "Chính xác" : "Cần xem lại"}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          aria-pressed={isFlagged}
+                          onClick={() =>
+                            setFlaggedQuestions((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                          }
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border transition cursor-pointer ${
+                            isFlagged
+                              ? "bg-amber-50 border-amber-300 text-amber-800"
+                              : "bg-[#F6F7FD] border-[#362C68]/12 text-[#574F7D] hover:text-[#231E46] hover:bg-[#E9E8F8]"
+                          }`}
+                          title="Đánh dấu câu này để xem lại trước khi nộp"
+                        >
+                          <Flag className={`w-3 h-3 ${isFlagged ? "fill-amber-500 text-amber-600" : ""}`} />
+                          {isFlagged ? "Đã đánh dấu" : "Xem lại"}
+                        </button>
+                      )}
                     </div>
-                    {submitted && (
-                      <span
-                        className={`inline-flex items-center gap-1 text-xs font-extrabold ${
-                          isCorrect ? "text-emerald-700" : "text-rose-600"
-                        }`}
-                      >
-                        {isCorrect ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
-                        {isCorrect ? "Chính xác" : "Cần xem lại"}
-                      </span>
-                    )}
-                  </div>
 
                   {/* Reading Passage + Bilingual Translation Toggle */}
                   {q.readingText && (
@@ -1038,7 +1091,6 @@ export const JlptPracticeView: React.FC<JlptPracticeViewProps> = ({
                 </div>
               );
             })}
-          </div>
 
           {/* BOTTOM SUBMIT ACTION BAR (Right below the final question) */}
           <div className="bg-white/95 border border-[#362C68]/15 rounded-3xl p-5 md:p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1089,6 +1141,140 @@ export const JlptPracticeView: React.FC<JlptPracticeViewProps> = ({
                 </>
               )}
             </div>
+          </div>
+            </div>
+
+            {/* RIGHT: COMPACT QUESTION NAVIGATOR PANEL (Sticky on Desktop, Top Card on Mobile) */}
+            {(() => {
+              const answeredCount = Object.keys(answers).length;
+              const unansweredList = activeQuestions.filter((q) => answers[q.id] === undefined);
+              const flaggedList = activeQuestions.filter((q) => flaggedQuestions[q.id]);
+              const pct = activeQuestions.length > 0 ? Math.round((answeredCount / activeQuestions.length) * 100) : 0;
+
+              return (
+                <aside
+                  aria-label="Bảng chọn nhanh câu hỏi"
+                  className="order-first lg:order-none lg:sticky lg:top-44 bg-white/95 border border-[#362C68]/15 rounded-3xl p-4 shadow-sm space-y-3.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-xs font-black uppercase tracking-wider text-[#231E46]">
+                      Bảng câu hỏi
+                    </h4>
+                    <span className="text-xs font-extrabold text-[#362C68]">
+                      {answeredCount}/{activeQuestions.length}
+                    </span>
+                  </div>
+
+                  {/* Mini Progress Bar */}
+                  <div className="h-2 w-full rounded-full bg-[#E9E8F8] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[#362C68] transition-all duration-300"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+
+                  {/* Numbered Question Grid */}
+                  <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[260px] overflow-y-auto pr-0.5">
+                    {activeQuestions.map((q, idx) => {
+                      const isAns = answers[q.id] !== undefined;
+                      const isFlg = !!flaggedQuestions[q.id];
+                      const isCor = submitted && answers[q.id] === q.correctIndex;
+                      const isWrg = submitted && answers[q.id] !== q.correctIndex;
+
+                      let tileStyle =
+                        "bg-[#F6F7FD] text-[#574F7D] border-[#362C68]/15 hover:border-[#362C68]/45 hover:text-[#231E46]";
+                      if (submitted) {
+                        tileStyle = isCor
+                          ? "oasis-on-dark bg-[#059669] text-white border-[#059669]"
+                          : "oasis-on-dark bg-[#DC2626] text-white border-[#DC2626]";
+                      } else if (isAns) {
+                        tileStyle = "oasis-on-dark bg-[#362C68] text-white border-[#362C68]";
+                      }
+
+                      return (
+                        <button
+                          key={q.id}
+                          type="button"
+                          onClick={() => scrollToQuestion(q.id)}
+                          aria-label={`Chuyển tới câu ${idx + 1} (${
+                            submitted
+                              ? isCor
+                                ? "Đúng"
+                                : "Sai"
+                              : isAns
+                              ? "Đã chọn"
+                              : "Chưa làm"
+                          })`}
+                          className={`relative h-9 rounded-xl border text-xs font-black flex items-center justify-center transition cursor-pointer ${tileStyle} ${
+                            highlightedQId === q.id ? "ring-2 ring-[#4D88D6] ring-offset-1" : ""
+                          }`}
+                        >
+                          {idx + 1}
+                          {!submitted && isFlg && (
+                            <span
+                              className="w-2 h-2 rounded-full bg-amber-400 border border-white absolute -top-0.5 -right-0.5"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Compact Legend */}
+                  <div className="pt-2.5 border-t border-[#362C68]/10 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold text-[#574F7D]">
+                    {submitted ? (
+                      <>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#059669]" /> Đúng ({currentScore})
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#DC2626]" /> Sai ({activeQuestions.length - currentScore})
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#362C68]" /> Đã chọn ({answeredCount})
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#F6F7FD] border border-[#362C68]/25" /> Chưa làm ({unansweredList.length})
+                        </span>
+                        {flaggedList.length > 0 && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Xem lại ({flaggedList.length})
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
+
+                  {/* Quick Jump Helpers */}
+                  {!submitted && (unansweredList.length > 0 || flaggedList.length > 0) && (
+                    <div className="space-y-1.5 pt-1">
+                      {unansweredList.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => scrollToQuestion(unansweredList[0].id)}
+                          className="w-full py-2 px-3 rounded-xl bg-[#E9E8F8] hover:bg-[#dcdaf5] text-[#231E46] text-xs font-extrabold transition cursor-pointer text-center"
+                        >
+                          Tới câu chưa làm ({activeQuestions.findIndex((q) => q.id === unansweredList[0].id) + 1}) →
+                        </button>
+                      )}
+                      {flaggedList.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => scrollToQuestion(flaggedList[0].id)}
+                          className="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-extrabold transition cursor-pointer text-center"
+                        >
+                          Xem câu đánh dấu ({flaggedList.length})
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </aside>
+              );
+            })()}
           </div>
             </>
           )}
