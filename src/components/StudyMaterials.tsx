@@ -27,6 +27,8 @@ import {
   Layers,
   List,
   LayoutGrid,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { SystemUser, Vocabulary } from "../types";
 
@@ -73,6 +75,9 @@ export function StudyMaterials({
   );
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(10);
+  const listTopRef = useRef<HTMLDivElement>(null);
 
   // Upload modal state
   const [showUploadModal, setShowUploadModal] = useState(false);
@@ -319,6 +324,36 @@ export function StudyMaterials({
     return matchLevel && matchCat && matchSearch;
   });
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedLevel, selectedCategory, pageSize]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredMaterials.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * pageSize;
+  const endIndex = Math.min(startIndex + pageSize, filteredMaterials.length);
+  const paginatedMaterials = filteredMaterials.slice(startIndex, endIndex);
+
+  const goToPage = (page: number) => {
+    const next = Math.max(1, Math.min(totalPages, page));
+    setCurrentPage(next);
+    listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const getVisiblePageNumbers = (): (number | "ellipsis")[] => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const pages: (number | "ellipsis")[] = [1];
+    if (safePage > 3) pages.push("ellipsis");
+    const from = Math.max(2, safePage - 1);
+    const to = Math.min(totalPages - 1, safePage + 1);
+    for (let p = from; p <= to; p++) pages.push(p);
+    if (safePage < totalPages - 2) pages.push("ellipsis");
+    pages.push(totalPages);
+    return pages;
+  };
+
   const getTypeBadge = (mat: ServerMaterialItem) => {
     if (mat.source === "external") {
       return {
@@ -519,17 +554,22 @@ export function StudyMaterials({
           )}
         </div>
       ) : viewMode === "list" ? (
-        <div className="bg-white/95 backdrop-blur-md border border-[#362C68]/14 rounded-3xl shadow-sm overflow-hidden">
+        <div
+          ref={listTopRef}
+          className="scroll-mt-24 bg-white/95 backdrop-blur-md border border-[#362C68]/14 rounded-3xl shadow-sm overflow-hidden"
+        >
           {/* Compact List Header Row */}
           <div className="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3 bg-[#F4F5FC] border-b border-[#362C68]/10 text-[11px] font-extrabold uppercase tracking-wider text-[#574F7D]">
-            <div className="col-span-6">Tài liệu ({filteredMaterials.length})</div>
+            <div className="col-span-6">
+              Tài liệu ({startIndex + 1}–{endIndex} / {filteredMaterials.length})
+            </div>
             <div className="col-span-2">Cấp độ &amp; Định dạng</div>
             <div className="col-span-2">Chuyên mục</div>
             <div className="col-span-2 text-right">Thao tác</div>
           </div>
 
           <div className="divide-y divide-[#362C68]/10">
-            {filteredMaterials.map((mat, index) => {
+            {paginatedMaterials.map((mat, index) => {
               const badge = getTypeBadge(mat);
               return (
                 <div
@@ -546,7 +586,7 @@ export function StudyMaterials({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-extrabold text-[#574F7D]/70 shrink-0">
-                          {String(index + 1).padStart(2, "0")}.
+                          {String(startIndex + index + 1).padStart(2, "0")}.
                         </span>
                         <button
                           type="button"
@@ -639,8 +679,8 @@ export function StudyMaterials({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {filteredMaterials.map((mat) => {
+        <div ref={listTopRef} className="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {paginatedMaterials.map((mat) => {
             const badge = getTypeBadge(mat);
             return (
               <div
@@ -725,6 +765,78 @@ export function StudyMaterials({
             );
           })}
         </div>
+      )}
+
+      {/* PAGINATION BAR */}
+      {!isLoading && filteredMaterials.length > 0 && (
+        <nav
+          aria-label="Phân trang kho tài liệu"
+          className="bg-white/95 border border-[#362C68]/12 rounded-2xl px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#574F7D]">
+            <span>
+              Hiển thị <strong className="text-[#231E46]">{startIndex + 1}–{endIndex}</strong> /{" "}
+              <strong className="text-[#231E46]">{filteredMaterials.length}</strong> tài liệu
+            </span>
+            <label className="inline-flex items-center gap-1.5 font-semibold">
+              <span>Mỗi trang:</span>
+              <select
+                aria-label="Số tài liệu mỗi trang"
+                value={pageSize}
+                onChange={(e) => setPageSize(Number(e.target.value))}
+                className="px-2.5 py-1 rounded-lg bg-[#F6F7FD] border border-[#362C68]/15 text-xs font-extrabold text-[#231E46] focus:outline-none focus:ring-2 focus:ring-[#362C68]/25 cursor-pointer"
+              >
+                <option value={10}>10</option>
+                <option value={20}>20</option>
+                <option value={30}>30</option>
+              </select>
+            </label>
+          </div>
+
+          {totalPages > 1 && (
+            <div className="flex items-center gap-1.5 flex-wrap justify-center">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => goToPage(safePage - 1)}
+                className="px-3 py-1.5 rounded-xl bg-[#F4F5FC] hover:bg-[#E9E8F8] disabled:opacity-45 disabled:cursor-not-allowed text-[#231E46] text-xs font-extrabold inline-flex items-center gap-1 transition cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" /> Trước
+              </button>
+
+              {getVisiblePageNumbers().map((item, i) =>
+                item === "ellipsis" ? (
+                  <span key={`e-${i}`} className="px-1.5 text-xs font-bold text-[#574F7D]">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-current={safePage === item ? "page" : undefined}
+                    onClick={() => goToPage(item)}
+                    className={`min-w-[34px] h-[34px] px-2 rounded-xl text-xs font-black transition cursor-pointer ${
+                      safePage === item
+                        ? "oasis-on-dark bg-[#362C68] text-white shadow-xs"
+                        : "bg-[#F4F5FC] hover:bg-[#E9E8F8] text-[#231E46]"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                )
+              )}
+
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => goToPage(safePage + 1)}
+                className="px-3 py-1.5 rounded-xl bg-[#F4F5FC] hover:bg-[#E9E8F8] disabled:opacity-45 disabled:cursor-not-allowed text-[#231E46] text-xs font-extrabold inline-flex items-center gap-1 transition cursor-pointer"
+              >
+                Sau <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+        </nav>
       )}
 
       {/* INLINE DOCUMENT VIEWER MODAL */}
