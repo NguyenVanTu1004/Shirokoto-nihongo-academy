@@ -38,8 +38,18 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
       accent: "indigo",
     },
     {
+      id: "GT:Tango N5",
+      name: "Tango N5 (1.000 Từ Vựng JLPT N5)",
+      subtitle: "はじめての日本語能力試験 N5 単語1000",
+      badge: "Giáo trình Tango • 10 Chương",
+      description:
+        "Giáo trình Tango N5 nổi tiếng chia theo 10 chương chủ đề thực tế, đầy đủ câu ví dụ song ngữ Nhật – Việt cho từng từ.",
+      lessonRangeLabel: "10 Chương chủ đề",
+      accent: "violet",
+    },
+    {
       id: "GT:JLPT N5 Chuẩn",
-      name: "JLPT N5 Chuẩn (Tango / Cốt lõi)",
+      name: "JLPT N5 Cốt lõi (Ôn nhanh)",
       subtitle: "Từ vựng trọng tâm thi JLPT N5 + Câu ví dụ",
       badge: "Luyện thi N5",
       description:
@@ -53,7 +63,7 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
       subtitle: "Tổng hợp đầy đủ không trùng lặp",
       badge: "Kho toàn diện",
       description:
-        "Gộp toàn bộ từ vựng N5 từ Minna no Nihongo I, JLPT N5 Chuẩn và các bộ từ bạn tự nạp thêm.",
+        "Gộp toàn bộ từ vựng N5 từ Minna no Nihongo I, Tango N5, JLPT N5 Chuẩn và các bộ từ bạn tự nạp thêm.",
       lessonRangeLabel: "Toàn bộ kho N5",
       accent: "amber",
     },
@@ -71,6 +81,16 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
       accent: "indigo",
     },
     {
+      id: "GT:Tango N4",
+      name: "Tango N4 (Từ Vựng JLPT N4)",
+      subtitle: "はじめての日本語能力試験 N4 単語1500",
+      badge: "Giáo trình Tango • 7 Chương",
+      description:
+        "Bộ giáo trình Tango N4 sắp xếp theo từng chương chủ đề đời sống kèm câu ví dụ song ngữ giúp nhớ ngữ cảnh cực nhanh.",
+      lessonRangeLabel: "7 Chương chủ đề",
+      accent: "violet",
+    },
+    {
       id: "GT:JLPT N4 Chuẩn",
       name: "JLPT N4 Cốt lõi (Ôn nhanh)",
       subtitle: "Từ vựng trọng điểm kèm ví dụ song ngữ",
@@ -86,7 +106,7 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
       subtitle: "Tổng hợp đầy đủ không trùng lặp",
       badge: "Kho toàn diện",
       description:
-        "Học toàn bộ kho từ vựng N4 đầy đủ trong thư viện ShiroKoto.",
+        "Học toàn bộ kho từ vựng N4 đầy đủ (Minna II + Tango N4 + N4 Cốt lõi) trong thư viện ShiroKoto.",
       lessonRangeLabel: "Toàn bộ kho N4",
       accent: "amber",
     },
@@ -104,14 +124,24 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
       accent: "indigo",
     },
     {
+      id: "GT:Tango N3",
+      name: "Tango N3 (2.000 Từ Vựng JLPT N3)",
+      subtitle: "はじめての日本語能力試験 N3 単語2000",
+      badge: "Giáo trình Tango • 12 Chương",
+      description:
+        "Trọn bộ giáo trình Tango N3 (2.000 từ) chia theo 12 chương chủ đề thực tế kèm câu ví dụ song ngữ Nhật – Việt.",
+      lessonRangeLabel: "12 Chương chủ đề",
+      accent: "violet",
+    },
+    {
       id: "GT:Akira N3",
       name: "Akira Education N3 (93 trang)",
       subtitle: "Danh sách từ vựng JLPT N3 tổng hợp đầy đủ",
-      badge: "Mới nạp • Đầy đủ nhất",
+      badge: "Đầy đủ nhất",
       description:
         "Trọn bộ tài liệu 93 trang từ vựng ôn thi JLPT N3 của Akira Education, đã chuẩn hóa chữ Hán, Hiragana và nghĩa tiếng Việt.",
       lessonRangeLabel: "Tổng hợp theo bảng chữ cái",
-      accent: "violet",
+      accent: "emerald",
     },
     {
       id: "GT:JLPT N3 Mở rộng",
@@ -126,10 +156,10 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
     {
       id: "ALL",
       name: "Tất cả kho từ vựng N3",
-      subtitle: "Gộp Mimikara + Akira + N3 Mở rộng",
+      subtitle: "Gộp Mimikara + Tango + Akira + N3 Mở rộng",
       badge: "Kho toàn diện",
       description:
-        "Bao quát toàn bộ hơn 2.300 từ vựng N3 không trùng lặp giúp bạn không bỏ sót bất kỳ từ nào trước ngày thi.",
+        "Bao quát toàn bộ kho từ vựng N3 không trùng lặp giúp bạn không bỏ sót bất kỳ từ nào trước ngày thi.",
       lessonRangeLabel: "Toàn bộ kho N3",
       accent: "amber",
     },
@@ -147,12 +177,22 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
       accent: "indigo",
     },
     {
+      id: "GT:Tango N2",
+      name: "Tango N2 (2.500 Từ Vựng JLPT N2)",
+      subtitle: "はじめての日本語能力試験 N2 単語2500",
+      badge: "Giáo trình Tango • 12 Chương",
+      description:
+        "Bộ giáo trình Tango N2 (2.500 từ) bám sát đề thi JLPT N2 kèm ví dụ thực tế và dịch nghĩa tiếng Việt chuẩn.",
+      lessonRangeLabel: "12 Chương chủ đề",
+      accent: "violet",
+    },
+    {
       id: "ALL",
       name: "Tất cả kho từ vựng N2",
       subtitle: "Tổng hợp đầy đủ kho N2",
       badge: "Kho toàn diện",
       description:
-        "Toàn bộ từ vựng N2 trên hệ thống bao gồm cả từ vựng bạn tự nhập từ Excel/CSV.",
+        "Toàn bộ từ vựng N2 (Mimikara N2 + Tango N2) cùng từ vựng bạn tự nhập từ Excel/CSV.",
       lessonRangeLabel: "Toàn bộ kho N2",
       accent: "amber",
     },
@@ -167,6 +207,16 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
         "Trọn bộ 1.100+ từ vựng học thuật, báo chí và giao tiếp nâng cao chuẩn cấu trúc đề thi JLPT N1.",
       lessonRangeLabel: "Chia bài N1",
       recommended: true,
+      accent: "indigo",
+    },
+    {
+      id: "GT:Tango N1",
+      name: "Tango N1 (3.000 Từ Vựng JLPT N1)",
+      subtitle: "はじめての日本語能力試験 N1 単語3000",
+      badge: "Giáo trình Tango • 14 Chương",
+      description:
+        "Trọn bộ giáo trình Tango N1 (3.000 từ) phân chia theo 14 chương chủ đề học thuật & đời sống kèm câu ví dụ song ngữ.",
+      lessonRangeLabel: "14 Chương chủ đề",
       accent: "violet",
     },
     {
@@ -175,7 +225,7 @@ export const TEXTBOOK_CATALOG: Record<"N5" | "N4" | "N3" | "N2" | "N1", Textbook
       subtitle: "Tổng hợp đầy đủ kho N1",
       badge: "Kho toàn diện",
       description:
-        "Toàn bộ từ vựng N1 trên hệ thống cùng các bộ từ bạn tự nạp thêm.",
+        "Toàn bộ từ vựng N1 (Mimikara N1 + Tango N1) cùng các bộ từ bạn tự nạp thêm.",
       lessonRangeLabel: "Toàn bộ kho N1",
       accent: "amber",
     },
